@@ -1,0 +1,9 @@
+name: aoc-core
+version: 0.3.0
+description: Parsers, utilities, and the Solution type shared by every year.
+
+defaults:
+  local: ../defaults.yaml
+
+library:
+  source-dirs: src

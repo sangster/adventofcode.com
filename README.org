@@ -1,6 +1,6 @@
 #+TITLE: Advent of Code
 
-*[[file:src/Y2022/][List of 2022 Solutions]]*
+*[[file:years/2022/src/Y2022/][List of 2022 Solutions]]*
 
 * Status
 
@@ -24,12 +24,51 @@
   stack run 2022 last  # Execute the most recent day with a source file.
   stack run 2022 all   # Execute every day with a source file.
 
-  stack ghci src/Y2022/Day01.hs # REPL
-  stack --profile run 2022 last -- +RTS -p -RTS # Profile the day.
+  stack ghci aoc-y2022 # REPL
+  stack --work-dir .stack-work-profile --profile run 2022 last -- +RTS -p -RTS # Profile the day.
 
   # Profile memory usage.
-  stack --profile run  2022 last -- +RTS -p -hy && stack exec -- hp2ps -e8in -c aoc.hp
+  stack --work-dir .stack-work-profile --profile run 2022 last -- +RTS -p -hy \
+    && stack exec -- hp2ps -e8in -c aoc.hp
 #+END_SRC
+
+Profiling builds use their own =--work-dir=, so switching between profiled and
+normal builds doesn't recompile everything each time.
+
+** Choosing which years to build
+
+Each year is a separate package, in =years/YYYY/=, and the =aoc= executable
+includes only the years whose =yYYYY= Cabal flag is on. Set them in
+[[file:stack.yaml]]:
+
+#+BEGIN_SRC yaml
+  flags:
+    aoc:
+      y2022: false
+      y2026: true
+#+END_SRC
+
+A year that isn't listed there is left out; =generate-sources= adds a new year
+there for you. =stack run= only builds the enabled years, so changes to the
+shared code in =core/= don't recompile the others.
+
+To build a year once, without editing =stack.yaml= (=stack run= doesn't accept
+=--flag=):
+
+#+BEGIN_SRC shell
+  stack build aoc --flag aoc:y2022 && stack exec aoc -- 2022 05
+#+END_SRC
+
+A =--flag= for =aoc= on the command line replaces /all/ of =stack.yaml='s =aoc=
+flags, so that builds only 2022. Pass several to combine years, e.g. =--flag
+aoc:y2022 --flag aoc:y2026=.
+
+Note that =stack build= with no target builds /every/ package, including
+disabled years; name the =aoc= target to avoid that.
+
+With Nix, =nix build= includes every year, while =nix build .#y2026= (or =nix
+run .#y2026 -- 2026 01=) includes just one. The overlay also provides
+=pkgs.aocWithYears [ "2022" "2026" ]=.
 
 * Notes
 
@@ -38,7 +77,7 @@ Thing That Works™ methodology.
 
 * Creating a new Day source file
 
-** Download input file into =data/inputs/=
+** Download input file into =years/YYYY/inputs/=
 
 This file should have a one or two digit filename, with no extension. The input
 file must exist, even if then puzzle doesn't supply one.
@@ -46,9 +85,13 @@ file must exist, even if then puzzle doesn't supply one.
 ** Run =generate-sources.sh= shell script
 
 The shell script, [[file:scripts/generate-sources.sh]], will create a boilerplate
-Haskell source file for any input files which don't yet have one. It also
-generates a top-level source file, [[file:src/GeneratedSolutions.hs]], which exports
-a catalogue of every available solution.
+Haskell source file for any input files which don't yet have one, and a package
+for any new year. It also generates:
+
+- =years/YYYY/src/YYYYY.hs=: a catalogue of that year's solutions and inputs.
+- [[file:app/GeneratedSolutions.hs]]: the catalogue of every enabled year.
+- The ends of [[file:package.yaml]] (the =yYYYY= flags) and [[file:stack.yaml]] (the
+  list of packages), below their =--- generate-sources ---= marker lines.
 
 You can execute this script in multiple ways:
 

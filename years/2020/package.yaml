@@ -1,0 +1,14 @@
+name: aoc-y2020
+version: 0.3.0
+description: Advent of Code 2020 solutions.
+
+defaults:
+  local: ../../defaults.yaml
+
+extra-source-files:
+  - inputs/*
+
+library:
+  source-dirs: src
+  dependencies:
+    - aoc-core

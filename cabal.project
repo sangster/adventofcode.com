@@ -1,0 +1,7 @@
+-- For cabal-install and HLS (e.g. in `nix develop`). Stack uses stack.yaml.
+-- The *.cabal files are generated from each package.yaml by hpack (stack does
+-- this on every build).
+packages:
+  ./
+  core/
+  years/*/

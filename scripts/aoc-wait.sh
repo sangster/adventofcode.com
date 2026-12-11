@@ -79,12 +79,12 @@ inotifywait -m \
             -q \
             -e CLOSE_WRITE \
             -r app \
-            -r inputs \
-            -r src \
+            -r core \
+            -r years \
             --exclude '/[.#].*' \
     | \
     while read file; do
         echo "inotify event: $file"
-        [[ "$file" =~ ^inputs/ ]] && generateSources
+        [[ "$file" =~ ^years/[^/]+/inputs/ ]] && generateSources
         logRun
     done

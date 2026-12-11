@@ -1,0 +1,26 @@
+# Settings shared by every package in this project (via hpack's `defaults:`).
+dependencies:
+  - ansi-terminal
+  - arithmoi
+  - array
+  - base >= 4.7 && < 5
+  - bytestring
+  - containers
+  - data-default
+  - deque
+  - extra
+  - file-embed
+  - hashable
+  - hashtables
+  - mtl
+  - parallel
+  - pqueue
+  - primitive
+  - safe
+  - split
+  - template-haskell >= 2.14
+  - timeit
+  - transformers
+  - unordered-containers
+  - utf8-string
+  - vector

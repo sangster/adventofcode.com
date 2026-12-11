@@ -6,3 +6,4 @@
 *.cabal
 *~
 /aoc.prof
+dist-newstyle/
