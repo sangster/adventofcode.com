@@ -30,7 +30,7 @@ import Data.Bool (bool)
 import Data.Char (ord)
 import Data.Function (on)
 import Data.List (elemIndex, intercalate)
-import Data.Maybe (catMaybes, fromJust)
+import Data.Maybe (catMaybes, fromJust, listToMaybe)
 import Data.Vector qualified as V
 import Parser
 
@@ -186,7 +186,7 @@ map2dParser :: Show a => Parser a -> Parser (CharMap2D a)
 map2dParser cell = do rows <- splitSome (char '\n') (some cell)
                       pure CharMap2D{ mapCells  = V.fromList $ concat rows
                                     , mapHeight = length rows
-                                    , mapWidth  = length $ head rows
+                                    , mapWidth  = maybe 0 length $ listToMaybe rows
                                     }
 
 

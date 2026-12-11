@@ -24,7 +24,8 @@ part1 :: [Inst] -> String
 part1 = show . sum . scanStrengths
   where
     scanStrengths :: [Inst] -> [Strength]
-    scanStrengths insts = scan' 1 (cycles $ head insts) 1 insts
+    scanStrengths []          = []
+    scanStrengths insts@(i:_) = scan' 1 (cycles i) 1 insts
       where
         scan' :: Cycle -> Cycle -> Value -> [Inst] -> [Strength]
         scan' _      _ _   []     = []
@@ -44,7 +45,8 @@ part2 = unlines . chunksOf w . take (w * h) . draw w
     (w,h) = (40, 6)
 
     draw :: Int -> [Inst] -> String
-    draw width insts = draw' 1 (cycles $ head insts) 1 insts
+    draw _     []          = []
+    draw width insts@(i:_) = draw' 1 (cycles i) 1 insts
       where
         draw' :: Cycle -> Cycle -> Value -> [Inst] -> String
         draw' _      _ _   []     = []

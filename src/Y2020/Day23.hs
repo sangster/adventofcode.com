@@ -20,7 +20,7 @@ part1 cups = scoreGame cups 100
   where
     scoreGame cs n = runST $ do
       arr <- buildArray cs
-      play arr (head cs) n
+      play arr (firstCup cs) n
       showLabelsAfter 1 arr
 
 
@@ -31,7 +31,7 @@ part2 cups = show . uncurry (*) $ findStars cups' 10000000
 
     findStars cs n = runST $ do
       arr <- buildArray cs
-      play arr (head cups) n
+      play arr (firstCup cups) n
       a <- readArray arr 1
       b <- readArray arr a
       pure (a,b)
@@ -45,13 +45,15 @@ type Cup = Int
 buildArray :: [Cup] -> ST s (STUArray s Int Cup)
 buildArray cs = do
     arr <- newArray_ bounds
-    forM_ (pairs cs) $ uncurry (writeArray arr)
-    writeArray arr (last cs) (head cs)
+    forM_ (zip cs $ drop 1 cs ++ take 1 cs) $ uncurry (writeArray arr)
     pure arr
   where
     bounds = (1, length cs)
-    pairs (_:[])    = []
-    pairs (x:x':xs) = (x,x') : pairs (x':xs)
+
+
+firstCup :: [Cup] -> Cup
+firstCup (c:_) = c
+firstCup []    = error "firstCup: there are no cups"
 
 
 -- | Play a number of rounds, starting with @start@. Returns the card that will
@@ -68,21 +70,19 @@ move :: STUArray s Int Cup
      -> Cup
      -> ST s Cup
 move arr curr = do
-    pickup <- next3
+    a <- readArray arr curr
+    b <- readArray arr a
+    c <- readArray arr b
     maxCup <- snd <$> getBounds arr
-    let dest = findDest pickup maxCup (curr-1)
+    let dest = findDest [a,b,c] maxCup (curr-1)
 
-    next <- readArray arr (last pickup)
+    next <- readArray arr c
     writeArray arr curr next
 
-    readArray arr dest >>= writeArray arr (last pickup)
-    writeArray arr dest (head pickup)
+    readArray arr dest >>= writeArray arr c
+    writeArray arr dest a
     pure next
   where
-    next3 = do a <- readArray arr curr
-               b <- readArray arr a
-               c <- readArray arr b
-               pure [a,b,c]
     findDest cs max 0 = findDest cs max max
     findDest cs max n = bool n (findDest cs max $ n-1) $ elem n cs
 

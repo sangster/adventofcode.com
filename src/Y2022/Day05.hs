@@ -47,7 +47,7 @@ moveF f cargo (n, from, to) = M.insert from src' $ M.insert to dst' cargo
 
 -- | Return the top-most 'Crate' of each non-empty 'Stack'.
 stackTops :: Cargo -> [Crate]
-stackTops = fmap (head . snd) . filter (not . null) . M.toList
+stackTops = concatMap (take 1) . M.elems
 
 
 stacksAndMoves :: Parser (Cargo, [Move])

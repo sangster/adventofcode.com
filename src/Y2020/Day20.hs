@@ -7,6 +7,7 @@ import           Data.Bool (bool)
 import           Data.Hashable (Hashable, hashWithSalt)
 import qualified Data.HashMap.Strict as M
 import           Data.List (delete, find)
+import           Data.Maybe (listToMaybe)
 import qualified Data.Vector.Unboxed as U
 import           Parser
 
@@ -260,7 +261,7 @@ unboxedMap p = do line' <- line <$> get
                   line'' <- line <$> get
 
                   pure $ UnboxedMap { mapElems = U.fromList (concat elems')
-                                    , mapWidth = length $ head elems'
+                                    , mapWidth = maybe 0 length $ listToMaybe elems'
                                     , mapHeight = line'' - line' - 1
                                     }
 

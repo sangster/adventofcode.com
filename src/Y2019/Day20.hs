@@ -41,7 +41,7 @@ part2 maze' = do
 
 
 isOutside :: Maze -> Index -> Bool
-isOutside m i = isOutside' $toCoord m i
+isOutside m i = isOutside' $ toCoord m i
   where
     isOutside' (2,_) = True
     isOutside' (_,2) = True
@@ -174,8 +174,11 @@ newSearch maze' func' (origin', oLev) (goal', gLev) = SearchState
     }
   where
     graph' = doorGraph maze'
-    originIdx = head (names graph' M.! origin')
-    goalIdx   = head (names graph' M.! goal')
+    originIdx = firstIdx origin'
+    goalIdx   = firstIdx goal'
+    firstIdx n = case names graph' M.! n of
+                   (i:_) -> i
+                   []    -> error $ "door " ++ show n ++ " has no index"
 
 
 -- | Build a map of each door, to the list of other doors it can move
@@ -239,7 +242,9 @@ doorGraph m = DoorGraph{ names = names', coord = coord' }
           Nothing      -> map'
       where
         (x,y) = toCoord m i
-        findOpen xs = head $ concatMap (neighbors m) xs
+        findOpen xs = case concatMap (neighbors m) xs of
+                        (open:_) -> open
+                        []       -> error "addDoor: door has no open neighbor"
     addDoor map' _ _ = map'
 
 

@@ -1,5 +1,6 @@
 module Y2019.Day25 (parts) where
 
+import Control.Monad (unless)
 import Data.Bool
 import Data.Char
 import Data.Function
@@ -173,7 +174,9 @@ pathToSanta rooms = path ++ [forwardDir]
     path       = pathToRoom checkpoint
     checkpoint = fromJust $ find ((== checkpointRoomName) . name) rooms
     backDir    = fst . fromJust $ back checkpoint
-    forwardDir = head . delete backDir $ doors checkpoint
+    forwardDir = case delete backDir $ doors checkpoint of
+                   (d:_) -> d
+                   []    -> error "pathToSanta: the checkpoint is a dead end"
 
 
 takeAndReturn :: [Room] -> Item -> [Command]

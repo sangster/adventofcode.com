@@ -1,6 +1,7 @@
 {-# LANGUAGE DeriveAnyClass, DeriveGeneric, NamedFieldPuns #-}
 module Y2021.Day21 (parts) where
 
+import Control.Monad (liftM, replicateM)
 import Control.Parallel.Strategies (NFData, using, parList, rdeepseq)
 import Data.Bool (bool)
 import Data.Tuple (swap)

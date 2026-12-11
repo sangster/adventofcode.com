@@ -54,9 +54,10 @@ scanMoves origin = scan' (S.singleton $ last origin) origin
 
 -- | Change all positions in a 'Rope', by moving once in the given direction.
 step :: Rope -> Dir -> Rope
-step r d = h' : followTail h' (tail r)
+step []    _ = []
+step (h:t) d = h' : followTail h' t
   where
-    h' = step' (head r) d
+    h' = step' h d
 
     step' (hx,hy) U = (hx  , hy-1)
     step' (hx,hy) R = (hx+1, hy  )

@@ -22,8 +22,9 @@ part1 moons = show $ systemEnergy (steps !! 1000)
 
 
 part2 :: [Moon] -> String
-part2 moons = show $ foldr1 lcm repeats
-  where repeats = findRepeatStep moons <$> dims (head moons)
+part2 []             = error "part2: no moons"
+part2 moons@(moon:_) = show $ foldr1 lcm repeats
+  where repeats = findRepeatStep moons <$> dims moon
 
 
 type Moon      = [(Position, Velocity)]

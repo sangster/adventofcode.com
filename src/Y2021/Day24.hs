@@ -1,5 +1,6 @@
 module Y2021.Day24 (parts) where
 
+import Control.Monad (liftM)
 import Data.List       (sort)
 import Data.List.Split (chunksOf)
 import Parser
@@ -68,13 +69,11 @@ findSerial fitFunc program = SerialNum . fmap snd . sort
     --   offset. Finally, because Z both starts and ends at 0, each equation
     --   must be balanced.
     equalities :: Idx -> [Offset] -> [Int] -> [Int] -> [Int] -> [Equality]
-    equalities idx offsets (n1:c1') (n2:c2') (n3:c3') =
-        if n1 == 1
-        then       rest (off:offsets)
-        else eql : rest (tail offsets)
+    equalities idx offsets (n1:c1') (n2:c2') (n3:c3')
+      | n1 == 1           = rest (Offset idx n3 : offsets)
+      | (o:os) <- offsets = Equality o (Offset idx n2) : rest os
+      | otherwise         = error "equalities: loop-down without a matching loop-up"
       where
-        off = Offset idx n3
-        eql = Equality (head offsets) (Offset idx n2)
         rest offsets' = equalities (succ idx) offsets' c1' c2' c3'
 
     equalities _ _ _ _ _ = []

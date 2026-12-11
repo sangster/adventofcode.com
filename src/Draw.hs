@@ -67,7 +67,7 @@ arrowRight    = [arrowRightCh]
 showHashMapP :: ((Int,Int) -> Maybe a -> String)
              -> M.HashMap (Int,Int) a
              -> String
-showHashMapP p hMap = tail $ grid >>= print
+showHashMapP p hMap = drop 1 $ grid >>= print
   where
     print (x,y) = bool str ('\n':str) $ x == minX
       where str = p (x,y) $ M.lookup (x,y) hMap

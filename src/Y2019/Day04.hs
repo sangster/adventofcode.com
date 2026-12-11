@@ -40,5 +40,5 @@ isValid x
   | any (uncurry (<))  pairs       = False
   | otherwise                      = True
   where
-    pairs   = zip digits' $ tail digits'
+    pairs   = zip digits' $ drop 1 digits'
     digits' = digits x

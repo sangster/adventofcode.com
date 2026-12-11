@@ -1,5 +1,6 @@
 module Y2020.Day05 (parts) where
 
+import Control.Monad (replicateM)
 import Data.Bool (bool)
 import Data.List (maximum, sort)
 import Parser

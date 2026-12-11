@@ -1,6 +1,7 @@
 module Y2019.Day15 (parts) where
 
 import qualified Data.HashMap.Strict as M
+import           Data.List (find)
 import           Data.Maybe
 import           Data.Bool
 import           Data.Default
@@ -33,7 +34,7 @@ part2 input = runST $ do
     shipMap <- program input >>= evalStateT startSearch . load'
     show <$> gasTime shipMap M.empty [queue shipMap] 0
   where
-    queue = head . M.keys . M.filter (== System)
+    queue = fst . fromJust . find ((== System) . snd) . M.toList
     startSearch :: PrimMonad m => StateT (Process m Search) m Seen
     startSearch = mapM_ mapShip movements >> seen <$> userState
 
@@ -87,7 +88,10 @@ doMove :: PrimMonad m => Movement -> Runtime m Search (Status)
 doMove dir = do
     push $ fromEnum dir
     execute
-    status <- toEnum . head <$> pop
+    out <- pop
+    status <- case out of
+                (s:_) -> pure $ toEnum s
+                []    -> error "doMove: the droid reported no status"
     setUserState $ update (fromStatus status)
     pure status
   where

@@ -70,8 +70,8 @@ obscured w h a b@(x, y)
   | dy == 0            = zip xrange     (repeat y)
   | otherwise          = zip xrange     yrange
   where
-    xrange    = tail [x, x + dx .. (bool 0 w $ dx > 0)]
-    yrange    = tail [y, y + dy .. (bool 0 h $ dy > 0)]
+    xrange    = drop 1 [x, x + dx .. (bool 0 w $ dx > 0)]
+    yrange    = drop 1 [y, y + dy .. (bool 0 h $ dy > 0)]
     (dx, dy)  = angle a b
 
 

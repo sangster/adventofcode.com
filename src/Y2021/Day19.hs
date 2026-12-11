@@ -1,6 +1,7 @@
 {-# LANGUAGE ImportQualifiedPost, NamedFieldPuns #-}
 module Y2021.Day19 (parts) where
 
+import Control.Monad (liftM)
 import Data.Function (on)
 import Data.HashMap.Strict qualified as M
 import Data.HashSet        qualified as S
@@ -38,16 +39,15 @@ manhattenDistance (x,y,z) (x',y',z') = abs (x-x') + abs (y-y') + abs (z-z')
 -- | Changes the Coords of every scanner's beacons to be relative to the first
 --   and calculate the Coords of each Scanner.
 fixCoords :: [Scanner] -> [Scanner]
-fixCoords ss = fst (remap head' ([], (tail ss)))
+fixCoords []          = []
+fixCoords (first:ss) = fst (remap first{ scannerCoords = Just (0,0,0) } ([], ss))
   where
-    head' = (head ss){ scannerCoords = Just (0,0,0) }
-
     remap :: Scanner -> ([Scanner], [Scanner]) -> ([Scanner], [Scanner])
     remap d (solved, []) = (d:solved, [])
-    remap d (solved, q)  = remap (head solved') (tail solved' ++ [d], q')
-      where
-        solved' = solved ++ (catMaybes $ fixCoordsSingle d <$> q)
-        q'      = q \\ solved'
+    remap d (solved, q)  =
+        case solved ++ (catMaybes $ fixCoordsSingle d <$> q) of
+          solved'@(next:rest) -> remap next (rest ++ [d], q \\ solved')
+          []                  -> error "fixCoords: unable to place the remaining scanners"
 
 
 -- | Changes the Coords of a single scanner's beacons, if possible, to be

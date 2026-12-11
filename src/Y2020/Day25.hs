@@ -12,9 +12,10 @@ parts = ( (part1, Just "18862163")
 
 
 part1 :: [Int] -> String
-part1 publicKeys = show $ powModInt (last publicKeys) loopSize ringSize
+part1 [cardKey, doorKey] = show $ powModInt doorKey loopSize ringSize
  where
-   loopSize = findLoopSize $ head publicKeys
+   loopSize = findLoopSize cardKey
+part1 _ = error "part1: expected exactly two public keys"
 
 
 part2 :: a -> String

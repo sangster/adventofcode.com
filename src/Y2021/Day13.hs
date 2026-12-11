@@ -19,7 +19,8 @@ part2Expected = [ "█  █   ██ ███  █  █ ████ █  █ �
                 ]
 
 part1 :: ([Point], [Fold]) -> String
-part1 (points, folds) = show . length . nub $ foldAt points $ head folds
+part1 (points, fold:_) = show . length . nub $ foldAt points fold
+part1 (_,      [])     = error "part1: no folds"
 
 
 part2 :: ([Point], [Fold]) -> String

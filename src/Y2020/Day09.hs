@@ -24,9 +24,9 @@ part1 items = show $ findMissingSum pre qs
 
 
 part2 :: Queue -> String
-part2 items = show $ head contiguous + last contiguous
+part2 items = show $ minimum contiguous + maximum contiguous
   where
-    contiguous = sort . fromJust $ findContiguous missing items
+    contiguous = fromJust $ findContiguous missing items
     missing    = findMissingSum pre qs
     (pre, qs)  = preambleAndQueue 25 items
 
@@ -76,9 +76,9 @@ includes (s, _) n = S.member n s
 
 findContiguous :: Int -> Queue -> Maybe [Int]
 findContiguous _      []    = Nothing
-findContiguous target queue = case find' target queue of
+findContiguous target queue@(_:rest) = case find' target queue of
                                 Just n  -> Just n
-                                Nothing -> findContiguous target (tail queue)
+                                Nothing -> findContiguous target rest
   where
     find' _ [] = Nothing
     find' t (q:qs) | q < t     = (q :) <$> find' (t-q) qs

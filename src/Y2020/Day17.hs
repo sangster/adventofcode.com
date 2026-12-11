@@ -1,7 +1,7 @@
 module Y2020.Day17 (parts) where
 
 import           Data.Bool (bool)
-import           Data.Maybe (fromJust)
+import           Data.Maybe (fromJust, listToMaybe)
 import           Parser
 import qualified Data.HashSet as S
 
@@ -39,7 +39,7 @@ grid2D = do rows <- splitSome (char '\n') row
             pure $ Grid { active = S.fromList . filterActive $ mkCubes rows
                         , dimensions = 2
                         , mins  = [0,0]
-                        , maxs  = [length (head rows) - 1, length rows - 1]
+                        , maxs  = [maybe 0 length (listToMaybe rows) - 1, length rows - 1]
                         }
   where
     row = many cube

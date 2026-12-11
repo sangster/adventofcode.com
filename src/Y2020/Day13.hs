@@ -19,9 +19,10 @@ part1 (earliest, buses) = show . uncurry (*) $ foldr1 smaller waits
 
 
 part2 :: Notes -> String
-part2 (_, buses) = show $ findSebsequentDepartures firstCycle (tail buses')
+part2 (_, buses) = case buses' of
+    ((_, firstCycle):rest) -> show $ findSebsequentDepartures firstCycle rest
+    []                     -> error "part2: no buses"
   where
-    firstCycle = snd $ head buses'
     buses' = foldr append [] $ zip [0..] buses
     append (n,b) bs = bool bs ((n, fromJust b) : bs) $ isJust b
 

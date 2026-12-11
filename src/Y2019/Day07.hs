@@ -1,5 +1,6 @@
 module Y2019.Day07 (parts) where
 
+import Control.Monad (foldM)
 import Data.List  (permutations)
 
 import Util.InstructionSet
@@ -93,7 +94,7 @@ runAmp :: PrimMonad m
        -> m (Amp m, [Data])
 runAmp amp io = act pureAmp runAmp' $ ampProc amp
   where
-    pureAmp = pure (amp, tail (stdout . ampProc $ amp))
+    pureAmp = pure (amp, drop 1 (stdout . ampProc $ amp))
     runAmp' _ = do (i', p') <- runStateT execAndPoll (ampProc amp){ stdin = io }
                    pure $ (Amp (phase amp) p', i')
 

@@ -20,9 +20,9 @@ parts = ( (part1, Just "5392")
 
 
 part1 :: Maze -> String
-part1 maze' = show $ evalState findShortestLengthToAllKeys search
-  where
-    search = newSearch maze' $ head (origins maze')
+part1 maze' = case origins maze' of
+    (origin:_) -> show $ evalState findShortestLengthToAllKeys (newSearch maze' origin)
+    []         -> error "part1: the maze has no origin"
 
 
 part2 :: Maze -> String
@@ -105,7 +105,9 @@ mogrifyMaze :: Maze -> Maze
 mogrifyMaze maze' =
     maze' { tiles = (tiles maze') V.// (uncurry coords <$> changes) }
   where
-    originalOrigin = head $ origins maze'
+    originalOrigin = case origins maze' of
+                       (o:_) -> o
+                       []    -> error "mogrifyMaze: the maze has no origin"
     changes = [ ((-1, -1), Origin), ((0, -1), Wall), ((1, -1), Origin)
               , ((-1,  0), Wall  ), ((0,  0), Wall), ((1,  0), Wall  )
               , ((-1,  1), Origin), ((0,  1), Wall), ((1,  1), Origin)

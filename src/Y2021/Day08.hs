@@ -62,13 +62,16 @@ findSegments es = [a, b, c, d, e, f, g]
     len5  = filter ((== 5) . length) digits
     len6  = filter ((== 6) . length) digits
 
-    a = head $ seven \\ one
-    b = head $ bd \\ dg
-    c = head $ (allSegments \\ foldr1 intersect len6) \\ [d,e]
-    d = head $ delete b bd
-    e = head $ delete g eg
-    f = head $ allSegments \\ [a,b,c,d,e,g]
-    g = head $ delete d dg
+    a = only $ seven \\ one
+    b = only $ bd \\ dg
+    c = only $ (allSegments \\ foldr1 intersect len6) \\ [d,e]
+    d = only $ delete b bd
+    e = only $ delete g eg
+    f = only $ allSegments \\ [a,b,c,d,e,g]
+    g = only $ delete d dg
+
+    only [segment] = segment
+    only segments  = error $ "ambiguous segments: " ++ segments
 
     bd = four \\ one
     eg = eight \\ (a : four)

@@ -131,6 +131,7 @@ import Y2022.Day22 qualified
 import Y2022.Day23 qualified
 import Y2022.Day24 qualified
 import Y2022.Day25 qualified
+import Y2026.Day01 qualified
 
 type Year = String
 type Day  = String
@@ -142,6 +143,7 @@ solutions = concat
     , daysFor "2020" days2020
     , daysFor "2021" days2021
     , daysFor "2022" days2022
+    , daysFor "2026" days2026
     ]
   where
     days2018 =
@@ -278,6 +280,9 @@ solutions = concat
       , solve Y2022.Day23.parts
       , solve Y2022.Day24.parts
       , solve Y2022.Day25.parts
+      ]
+    days2026 =
+      [ solve Y2026.Day01.parts
       ]
 
 daysFor :: Year
@@ -418,4 +423,5 @@ inputsDir =
     , ("2022/23", $(makeRelativeToProject "inputs/2022/23" >>= embedFile))
     , ("2022/24", $(makeRelativeToProject "inputs/2022/24" >>= embedFile))
     , ("2022/25", $(makeRelativeToProject "inputs/2022/25" >>= embedFile))
+    , ("2026/01", $(makeRelativeToProject "inputs/2026/01" >>= embedFile))
     ]

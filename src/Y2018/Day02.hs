@@ -38,7 +38,7 @@ pairs (x1:tail@(x2:_)) = [(x1,x2)] ++ (pairs tail)
 
 part2 lines' =
     case headMay oneDiffs of
-        Just (prefix, suffix) -> prefix ++ (tail suffix)
+        Just (prefix, suffix) -> prefix ++ drop 1 suffix
         _                     -> "???"
   where
     oneDiffs = catMaybes $ (uncurry common) <$> pairs sorted

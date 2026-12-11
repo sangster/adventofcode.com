@@ -1,5 +1,6 @@
 module Y2021.Day18 (parts) where
 
+import Control.Monad (liftM)
 import Parser
 import Data.Maybe (fromJust)
 import Data.Function (on)

@@ -3,6 +3,7 @@ module Y2021.Day04 (parts) where
 import Data.Bool
 import Data.List
 import Data.List.Split (chunksOf)
+import Data.Maybe (listToMaybe)
 import Parser
 
 parts = ( (part1, Just "35670")
@@ -56,8 +57,10 @@ callNextNumber :: Game -> (Game, [Winner])
 callNextNumber g@Game { calls = cs, boards = bs } =
     (newGameState, (,) num <$> winners)
   where
-    num = head cs
-    newGameState = g{ calls = tail cs, boards = losers }
+    (num, cs') = case cs of
+                   (n:ns) -> (n, ns)
+                   []     -> error "callNextNumber: no numbers left to call"
+    newGameState = g{ calls = cs', boards = losers }
     (winners, losers) = partition isWinner $ markBoard num <$> bs
 
 
@@ -76,8 +79,9 @@ boardLines b = rows ++ cols
     cols = getCol <$> [0 .. width b - 1]
     getCol n = getCol' (drop n $ cells b) (height b)
       where
-        getCol' _  0 = []
-        getCol' cs y = head cs : getCol' (drop (width b) cs) (y-1)
+        getCol' _           0 = []
+        getCol' []          _ = []
+        getCol' cs@(c:_)    y = c : getCol' (drop (width b) cs) (y-1)
 
 
 -- | Mark the given board, if it contains the called number.
@@ -105,7 +109,7 @@ game = do calledNums <- splitSome (char ',') natural
     mkBoard rows' = Board { cells = cells', width = width', height = height' }
      where
        cells'  = concat rows'
-       width'  = length $ head rows'
+       width'  = maybe 0 length $ listToMaybe rows'
        height' = length rows'
 
     rows = splitSome (char '\n') row

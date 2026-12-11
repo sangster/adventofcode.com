@@ -95,7 +95,11 @@ runBot :: PrimMonad m
        => Runtime' m (Color, Turn)
 runBot = do
     dat <- do { execute; execute; pop }
-    pure (parseColor $ head dat, parseTurn $ head . tail $ dat)
+    -- Lazy: after the program halts, this result is never inspected.
+    let (color, turn) = case dat of
+                          (c:t:_) -> (c, t)
+                          _       -> error "runBot: expected a color and a turn"
+    pure (parseColor color, parseTurn turn)
   where
     parseColor 0 = Black
     parseColor _ = White

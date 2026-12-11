@@ -59,7 +59,7 @@ ingredientAllergens = reduce M.empty
       | otherwise       = reduce known' possible'
       where
         singles   = M.filter ((== 1) . S.size) possible
-        singles'  = M.foldrWithKey (\a is m -> M.insert (head $ S.toList is) a m) M.empty singles
+        singles'  = M.foldrWithKey (\a is m -> S.foldr (`M.insert` a) m is) M.empty singles
         possible' = M.map (flip S.difference $ S.unions (M.elems singles))
                   $ M.difference possible singles
         known'    = M.union known singles'

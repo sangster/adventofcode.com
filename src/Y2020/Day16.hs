@@ -83,9 +83,9 @@ reorder unsure sure
             $ M.map (\(rs, fs) -> (S.difference rs sureRules, fs)) filtered
     sureRules = M.foldr S.insert S.empty sure'
     sure' = M.foldrWithKey findSure M.empty filtered :: M.HashMap Int Rule
-    findSure i (rules, fields) map' = if S.size rules == 1
-                                      then M.insert i (head $ S.toList rules) map'
-                                      else map'
+    findSure i (rules, fields) map' = case S.toList rules of
+                                        [rule] -> M.insert i rule map'
+                                        _      -> map'
 
 
 toList :: M.HashMap Int Rule -> [Rule]

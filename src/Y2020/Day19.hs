@@ -1,5 +1,6 @@
 module Y2020.Day19 (parts) where
 
+import Control.Monad (foldM)
 import qualified Data.HashMap.Strict as M
 import           Parser
 

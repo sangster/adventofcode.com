@@ -1,9 +1,10 @@
 name: aoc
-version: 0.2.0
+version: 0.3.0
 github: "sangster/adventofcode.com"
 license: BSD3
 author: "Jon Sangster"
 copyright: "GPL-3"
+tested-with: GHC == 9.12.4
 
 data-files:
   - inputs/*/*

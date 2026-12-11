@@ -29,7 +29,7 @@ part2 :: Burrow -> String
 part2 b = show . fromJust . findLeastEnergy $ newSearch b'
   where
     b' = unfoldBurrow $ extract foldedPart
-    (dx, dy) = head . sort $ roomCoords b
+    (dx, dy) = minimum $ roomCoords b
 
     foldedPart = parseAndFix (map2dParser cell) extraLines
     extraLines = unlines [ "  #D#C#B#A#"
