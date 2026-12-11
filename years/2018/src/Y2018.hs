@@ -5,60 +5,60 @@ module Y2018 (solutions, inputs) where
 import Data.ByteString (ByteString)
 import Data.FileEmbed (embedFile, makeRelativeToProject)
 import Solution (DaySolution, Solveable, solve)
-import Y2018.Day01 qualified
-import Y2018.Day02 qualified
-import Y2018.Day03 qualified
-import Y2018.Day04 qualified
-import Y2018.Day05 qualified
-import Y2018.Day06 qualified
-import Y2018.Day07 qualified
-import Y2018.Day08 qualified
-import Y2018.Day09 qualified
-import Y2018.Day10 qualified
-import Y2018.Day11 qualified
-import Y2018.Day12 qualified
-import Y2018.Day13 qualified
-import Y2018.Day14 qualified
-import Y2018.Day15 qualified
-import Y2018.Day16 qualified
-import Y2018.Day17 qualified
-import Y2018.Day18 qualified
-import Y2018.Day19 qualified
-import Y2018.Day20 qualified
-import Y2018.Day21 qualified
-import Y2018.Day22 qualified
-import Y2018.Day23 qualified
-import Y2018.Day24 qualified
-import Y2018.Day25 qualified
+import Day01 qualified
+import Day02 qualified
+import Day03 qualified
+import Day04 qualified
+import Day05 qualified
+import Day06 qualified
+import Day07 qualified
+import Day08 qualified
+import Day09 qualified
+import Day10 qualified
+import Day11 qualified
+import Day12 qualified
+import Day13 qualified
+import Day14 qualified
+import Day15 qualified
+import Day16 qualified
+import Day17 qualified
+import Day18 qualified
+import Day19 qualified
+import Day20 qualified
+import Day21 qualified
+import Day22 qualified
+import Day23 qualified
+import Day24 qualified
+import Day25 qualified
 
 -- | Every solution for 2018, by day.
 solutions :: [(String, Solveable DaySolution)]
 solutions =
-    [ ("01", solve Y2018.Day01.parts)
-    , ("02", solve Y2018.Day02.parts)
-    , ("03", solve Y2018.Day03.parts)
-    , ("04", solve Y2018.Day04.parts)
-    , ("05", solve Y2018.Day05.parts)
-    , ("06", solve Y2018.Day06.parts)
-    , ("07", solve Y2018.Day07.parts)
-    , ("08", solve Y2018.Day08.parts)
-    , ("09", solve Y2018.Day09.parts)
-    , ("10", solve Y2018.Day10.parts)
-    , ("11", solve Y2018.Day11.parts)
-    , ("12", solve Y2018.Day12.parts)
-    , ("13", solve Y2018.Day13.parts)
-    , ("14", solve Y2018.Day14.parts)
-    , ("15", solve Y2018.Day15.parts)
-    , ("16", solve Y2018.Day16.parts)
-    , ("17", solve Y2018.Day17.parts)
-    , ("18", solve Y2018.Day18.parts)
-    , ("19", solve Y2018.Day19.parts)
-    , ("20", solve Y2018.Day20.parts)
-    , ("21", solve Y2018.Day21.parts)
-    , ("22", solve Y2018.Day22.parts)
-    , ("23", solve Y2018.Day23.parts)
-    , ("24", solve Y2018.Day24.parts)
-    , ("25", solve Y2018.Day25.parts)
+    [ ("01", solve Day01.parts)
+    , ("02", solve Day02.parts)
+    , ("03", solve Day03.parts)
+    , ("04", solve Day04.parts)
+    , ("05", solve Day05.parts)
+    , ("06", solve Day06.parts)
+    , ("07", solve Day07.parts)
+    , ("08", solve Day08.parts)
+    , ("09", solve Day09.parts)
+    , ("10", solve Day10.parts)
+    , ("11", solve Day11.parts)
+    , ("12", solve Day12.parts)
+    , ("13", solve Day13.parts)
+    , ("14", solve Day14.parts)
+    , ("15", solve Day15.parts)
+    , ("16", solve Day16.parts)
+    , ("17", solve Day17.parts)
+    , ("18", solve Day18.parts)
+    , ("19", solve Day19.parts)
+    , ("20", solve Day20.parts)
+    , ("21", solve Day21.parts)
+    , ("22", solve Day22.parts)
+    , ("23", solve Day23.parts)
+    , ("24", solve Day24.parts)
+    , ("25", solve Day25.parts)
     ]
 
 -- | Every puzzle input for 2018, by day.

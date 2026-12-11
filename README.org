@@ -1,6 +1,6 @@
 #+TITLE: Advent of Code
 
-*[[file:years/2022/src/Y2022/][List of 2022 Solutions]]*
+*[[file:years/2022/src/][List of 2022 Solutions]]*
 
 * Status
 
@@ -85,8 +85,8 @@ file must exist, even if then puzzle doesn't supply one.
 ** Run =generate-sources.sh= shell script
 
 The shell script, [[file:scripts/generate-sources.sh]], will create a boilerplate
-Haskell source file for any input files which don't yet have one, and a package
-for any new year. It also generates:
+Haskell source file, =years/YYYY/src/DayDD.hs=, for any input files which don't
+yet have one, and a package for any new year. It also generates:
 
 - =years/YYYY/src/YYYYY.hs=: a catalogue of that year's solutions and inputs.
 - [[file:app/GeneratedSolutions.hs]]: the catalogue of every enabled year.
@@ -107,7 +107,7 @@ You can execute this script in multiple ways:
 *** Example Template
 
 #+BEGIN_SRC haskell
-  module Y2015.Day01 (parts) where
+  module Day01 (parts) where
 
   parts = ( (part1, Nothing)
           , (part2, Nothing)

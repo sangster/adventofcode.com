@@ -3,12 +3,14 @@
 # you from the tedium of manually creating and linking source files each day.
 #
 # Each year is a separate package, in years/YYYY/, holding its puzzle inputs
-# (years/YYYY/inputs/DD) and solutions (years/YYYY/src/YYYYY/DayDD.hs). For each
+# (years/YYYY/inputs/DD) and solutions (years/YYYY/src/DayDD.hs). For each
 # year, this script generates:
 #
 #   - years/YYYY/package.yaml, if it doesn't already exist (and then enables the
 #     year's flag in stack.yaml).
 #   - years/YYYY/src/YYYYY.hs, a catalogue of that year's solutions and inputs.
+#     It's the package's only exposed module, so each year's DayDD modules
+#     don't clash with one another.
 #
 # It also generates:
 #
@@ -84,6 +86,8 @@ extra-source-files:
 
 library:
   source-dirs: src
+  exposed-modules:
+    - Y$year
   dependencies:
     - aoc-core
 EOF
@@ -92,7 +96,7 @@ EOF
 createSourceUnlessExists() {
     local year="$1"
     local day="$2"
-    local src="$YEARS_DIR/$year/src/Y$year/Day$day.hs"
+    local src="$YEARS_DIR/$year/src/Day$day.hs"
 
     [ -e "$src" ] && return
 
@@ -105,7 +109,7 @@ sourceTemplate() {
     local year="$1"
     local day="$2"
     IFS='' read -d '' -r tmpl <<'HEREDOC'
-module Y%s.Day%s (parts) where
+module Day%s (parts) where
 
 parts = ( (part1, Nothing)
         , (part2, Nothing)
@@ -118,7 +122,7 @@ part1 input = ""
 part2 :: a -> String
 part2 input = ""
 HEREDOC
-    printf -- "$tmpl" "$year" "$day"
+    printf -- "$tmpl" "$day"
 }
 
 # Print every year that has a package.
@@ -131,7 +135,7 @@ years() {
 
 # Print every day, in the given year, that has a solution source file.
 solutionDays() {
-    for f in "$YEARS_DIR/$1/src/Y$1"/Day*.hs; do
+    for f in "$YEARS_DIR/$1/src"/Day*.hs; do
         [ -e "$f" ] || continue
         basename "$f" .hs | cut -b4-
     done
@@ -169,7 +173,7 @@ import Data.FileEmbed (embedFile, makeRelativeToProject)
 import Solution (DaySolution, Solveable, solve)
 EOF
     for day in $days; do
-        echo "import Y$year.Day$day qualified"
+        echo "import Day$day qualified"
     done
     cat <<EOF
 
@@ -178,7 +182,7 @@ solutions :: [(String, Solveable DaySolution)]
 solutions =
 EOF
     for day in $days; do
-        echo "(\"$day\", solve Y$year.Day$day.parts)"
+        echo "(\"$day\", solve Day$day.parts)"
     done | hsList
     cat <<EOF
 

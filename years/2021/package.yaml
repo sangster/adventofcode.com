@@ -10,5 +10,7 @@ extra-source-files:
 
 library:
   source-dirs: src
+  exposed-modules:
+    - Y2021
   dependencies:
     - aoc-core
