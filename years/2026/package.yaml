@@ -1,0 +1,16 @@
+name: aoc-y2026
+version: 0.3.0
+description: Advent of Code 2026 solutions.
+
+defaults:
+  local: ../../defaults.yaml
+
+extra-source-files:
+  - inputs/*
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - Y2026
+  dependencies:
+    - aoc-core

@@ -1,19 +1,21 @@
 #+TITLE: Advent of Code
 
-*[[file:years/2022/src/][List of 2022 Solutions]]*
-
 * Status
 
-| Year | Stars | Complete? |
-|------+-------+-----------|
-| 2022 |  26★  |           |
-| 2021 | *50★* |     ✔     |
-| 2020 | *50★* |     ✔     |
-| 2019 | *50★* |     ✔     |
-| 2018 |  28★  |           |
-| 2017 |  00★  |           |
-| 2016 |  00★  |           |
-| 2015 |  00★  |           |
+| Year | Stars | Done? |
+|------+-------+-------|
+| 2026 | 02★   |       |
+| 2025 | 00★   |       |
+| 2024 | 00★   |       |
+| 2023 | 00★   |       |
+| 2022 | 26★   |       |
+| 2021 | *50★* | ✔    |
+| 2020 | *50★* | ✔    |
+| 2019 | *50★* | ✔    |
+| 2018 | 28★   |       |
+| 2017 | 00★   |       |
+| 2016 | 00★   |       |
+| 2015 | 00★   |       |
 
 * Usage
 
@@ -34,6 +36,16 @@
 
 Profiling builds use their own =--work-dir=, so switching between profiled and
 normal builds doesn't recompile everything each time.
+
+In GHCi, you can use the =Debug= module to parse the puzzle input in the same
+way that is expected by the solutions and execute the solution functions
+manually:
+
+#+BEGIN_SRC haskell
+  ghci> import Debug
+  ghci> input = parsedInput Day12.parts Y2026.inputs "12"
+  ghci> (part1func Day12.parts) input
+#+END_SRC
 
 ** Choosing which years to build
 
