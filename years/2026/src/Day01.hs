@@ -13,11 +13,11 @@ parts = ( (part1, Just "128108430")
 
 
 part1 :: [ID] -> String
-part1 input = show $ product (take 3 $ sortIds input (flip compare))
+part1 ids = show $ product (take 3 $ sortIds ids (flip compare))
 
 
 part2 :: [ID] -> String
-part2 input = show $ product (take 3 $ sortIds input compare)
+part2 ids = show $ product (take 3 $ sortIds ids compare)
 
 
 type ID = Int

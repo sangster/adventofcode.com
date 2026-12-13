@@ -6,15 +6,18 @@ import Data.ByteString (ByteString)
 import Data.FileEmbed (embedFile, makeRelativeToProject)
 import Solution (DaySolution, Solveable, solve)
 import Day01 qualified
+import Day02 qualified
 
 -- | Every solution for 2026, by day.
 solutions :: [(String, Solveable DaySolution)]
 solutions =
     [ ("01", solve Day01.parts)
+    , ("02", solve Day02.parts)
     ]
 
 -- | Every puzzle input for 2026, by day.
 inputs :: [(String, ByteString)]
 inputs =
     [ ("01", $(makeRelativeToProject "inputs/01" >>= embedFile))
+    , ("02", $(makeRelativeToProject "inputs/02" >>= embedFile))
     ]
